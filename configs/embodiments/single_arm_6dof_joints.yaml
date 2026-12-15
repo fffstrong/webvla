@@ -1,0 +1,15 @@
+# 6-DoF single-arm joint control + 1 gripper = 7-DoF (e.g., UR5, xArm6, Piper, WidowX)
+name: single_arm_6dof_joints
+robot_id: single_arm_6dof_2camera
+action_expert_id: 2
+fps: 15.0
+camera_views:
+  - head
+  - wrist
+state_slots: [102, 103, 104, 105, 106, 107, 134]
+action_slots: [102, 103, 104, 105, 106, 107, 128]
+action_mode: rel
+gripper_mode: continuous
+state_gripper_indices: [6]
+action_gripper_indices: [6]
+binary_threshold: 0.49

@@ -1,0 +1,22 @@
+# Template for ANY custom robot / dexterous hand / custom camera setup.
+# Map your robot's state & action dimensions into Web-VLA's unified 212-D state / 192-D action slots:
+#   Arm joints: left/primary [102..108], right/secondary [109..115]
+#   Arm EEF:    left/primary state [116..124] (xyz + rotation6D) / action [116..121] (xyz + Euler xyz),
+#               right/secondary state [125..133] (xyz + rotation6D) / action [122..127] (xyz + Euler xyz)
+#               (set `eef_euler_state_groups` if your raw state supplies 3D Euler xyz so it auto-expands to rotation6D)
+#   Grippers:   state [134, 135], action [128, 129]
+#   Dexterous / auxiliary DoFs: state [136..191], action [130..191]
+name: my_custom_robot
+robot_id: my_custom_robot_2camera
+action_expert_id: 2          # 1:single_joints_eef, 2:single_joints, 3:single_eef, 4:dual_joints_eef, 5:dual_joints, 6:dual_eef
+fps: 15.0
+camera_views:
+  - head
+  - wrist
+state_slots: [102, 103, 104, 105, 106, 107, 108, 134]
+action_slots: [102, 103, 104, 105, 106, 107, 108, 128]
+action_mode: rel             # 'rel' (chunk-relative default) or 'abs'
+gripper_mode: continuous     # 'continuous' (z-score mean/std default) or 'binary'
+state_gripper_indices: [7]
+action_gripper_indices: [7]
+binary_threshold: 0.49

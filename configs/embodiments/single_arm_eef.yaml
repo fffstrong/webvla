@@ -1,0 +1,17 @@
+# Single-arm 6D Cartesian EEF [x, y, z, rx, ry, rz] + 1 gripper = 7-DoF user state
+# Automatically expanded internally into 10-D [xyz + rotation6D + gripper] slots [116..124, 134].
+name: single_arm_eef
+robot_id: single_arm_eef_2camera
+action_expert_id: 3
+fps: 15.0
+camera_views:
+  - head
+  - wrist
+state_slots: [116, 117, 118, 119, 120, 121, 122, 123, 124, 134]
+action_slots: [116, 117, 118, 119, 120, 121, 128]
+eef_euler_state_groups: [3]
+action_mode: rel
+gripper_mode: continuous
+state_gripper_indices: [9]
+action_gripper_indices: [6]
+binary_threshold: 0.49

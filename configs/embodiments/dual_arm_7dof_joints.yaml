@@ -1,0 +1,16 @@
+# Dual-arm 7-DoF joint control + 2 grippers = 16-DoF [L_j0..6, L_grip, R_j0..6, R_grip]
+name: dual_arm_7dof_joints
+robot_id: dual_arm_16D_3camera
+action_expert_id: 5
+fps: 15.0
+camera_views:
+  - head
+  - left_wrist
+  - right_wrist
+state_slots: [102, 103, 104, 105, 106, 107, 108, 134, 109, 110, 111, 112, 113, 114, 115, 135]
+action_slots: [102, 103, 104, 105, 106, 107, 108, 128, 109, 110, 111, 112, 113, 114, 115, 129]
+action_mode: rel
+gripper_mode: continuous
+state_gripper_indices: [7, 15]
+action_gripper_indices: [7, 15]
+binary_threshold: 0.49

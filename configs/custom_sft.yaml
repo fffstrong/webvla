@@ -1,0 +1,98 @@
+run_id: web_vla_custom_sft
+run_root_dir: results/checkpoints
+seed: 42
+init_seed: null
+trackers:
+  - jsonl
+  - wandb
+wandb_entity: null
+wandb_project: Web_VLA_Downstream_SFT
+wandb_mode: offline
+is_debug: false
+
+# Embodiment specification:
+# Choose a built-in preset (`single_arm_7dof_joints`, `single_arm_6dof_joints`, `single_arm_eef`,
+# `dual_arm_6dof_joints`, `dual_arm_7dof_joints`, `dual_arm_eef`) OR pass `--embodiment configs/embodiments/my_robot.yaml`.
+embodiment:
+  preset: single_arm_7dof_joints
+
+framework:
+  name: WebVLAPaliGemma
+  web_vla:
+    pretrained_checkpoint: weights/base/weights.pt
+    strict_pretrained: true
+    pretrained_resize_positional_embedding: true
+    base_vlm: google/paligemma2-3b-mix-224
+    use_bf16: true
+    use_fov: true
+    default_fov: [0.0, 0.0]
+    use_state: DiT
+    state_mode: "on"
+    freeze_option: full_finetune
+    untied_cognition_token: true
+    cognition_token_id: 10
+    num_action_experts: 7
+    action_expert_id: 2
+    robot_id: single_arm_7dof_2camera
+    camera_views: ["head", "wrist"]
+    prompt_fps: 15.0
+    use_first_image_only: false
+    attention_backend: eager
+  action_model:
+    model_type: DiT-B
+    token_size: 2304
+    action_dim: 192
+    state_dim: 212
+    # Default foundation horizon is 16 (`future_action_window_size: 15`);
+    # pass `--action_horizon 50` (or any H >= 1) to linearly interpolate positional embeddings.
+    future_action_window_size: 15
+    action_horizon: 16
+    past_action_window_size: 0
+    repeated_diffusion_steps: 8
+  obs_image_size: [224, 224]
+  image_augmentation:
+    enabled: false
+
+datasets:
+  vla_data:
+    dataset_py: custom_sft_dataset
+    data_mix: custom_sft
+    data_root_dir: data/my_custom_task
+    per_device_batch_size: 4
+    image_size: [224, 224]
+    num_workers: 2
+    prefetch_factor: 2
+    dataloader_timeout: 300
+
+trainer:
+  epochs: 100
+  max_train_steps: 20000
+  num_warmup_steps: 1000
+  save_interval: 5000
+  eval_interval: 1000
+  learning_rate:
+    base: 1.0e-05
+    web_vla.backbone: 1.0e-05
+    action_model: 1.0e-04
+  lr_scheduler_type: cosine_with_min_lr
+  scheduler_specific_kwargs:
+    min_lr: 5.0e-07
+  freeze_modules: null
+  loss_scale:
+    vla: 1.0
+  max_grad_norm: 1.0
+  warmup_ratio: 0.05
+  weight_decay: 0.0
+  logging_frequency: 50
+  gradient_clipping: 1.0
+  gradient_accumulation_steps: 1
+  save_format: pt
+  optimizer:
+    name: AdamW
+    betas: [0.9, 0.95]
+    eps: 1.0e-08
+    weight_decay: 1.0e-08
+  is_resume: false
+  enable_gradient_checkpointing: true
+  enable_mixed_precision_training: true
+  pretrained_checkpoint: null

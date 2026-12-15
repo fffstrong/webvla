@@ -1,0 +1,15 @@
+# 7-DoF single-arm joint control + 1 gripper = 8-DoF (e.g., Franka Panda / FR3, Kinova Gen3, KUKA iiwa)
+name: single_arm_7dof_joints
+robot_id: single_arm_7dof_2camera
+action_expert_id: 2
+fps: 15.0
+camera_views:
+  - head
+  - wrist
+state_slots: [102, 103, 104, 105, 106, 107, 108, 134]
+action_slots: [102, 103, 104, 105, 106, 107, 108, 128]
+action_mode: rel
+gripper_mode: continuous
+state_gripper_indices: [7]
+action_gripper_indices: [7]
+binary_threshold: 0.49

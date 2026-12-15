@@ -1,0 +1,18 @@
+# Dual-arm 6D Cartesian EEF + 2 grippers = 14-DoF user state [L_eef6, L_grip, R_eef6, R_grip]
+# Automatically expanded internally into 20-D [L_xyz+rot6D, L_grip, R_xyz+rot6D, R_grip] slots.
+name: dual_arm_eef
+robot_id: dual_arm_eef_3camera
+action_expert_id: 6
+fps: 15.0
+camera_views:
+  - head
+  - left_wrist
+  - right_wrist
+state_slots: [116, 117, 118, 119, 120, 121, 122, 123, 124, 134, 125, 126, 127, 128, 129, 130, 131, 132, 133, 135]
+action_slots: [116, 117, 118, 119, 120, 121, 128, 122, 123, 124, 125, 126, 127, 129]
+eef_euler_state_groups: [3, 10]
+action_mode: rel
+gripper_mode: continuous
+state_gripper_indices: [9, 19]
+action_gripper_indices: [6, 13]
+binary_threshold: 0.49
